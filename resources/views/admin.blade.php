@@ -6,10 +6,11 @@
   <meta name="theme-color" content="#fff5f5" />
   <meta name="description" content="Espace organisateur ValenMatch." />
   <title>Administration — ValenMatch</title>
+  <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{{ asset('assets/styles.css') }}?v=20261208-admin-sidebar1" />
+  <link rel="stylesheet" href="{{ asset('assets/styles.css') }}?v=20261208-audience1" />
 </head>
 <body>
   <div class="admin-shell">
@@ -91,6 +92,11 @@
                 <span class="metric-label">Préinscriptions</span>
                 <strong class="metric-value" id="metric-preregistrations">—</strong>
               </article>
+              <article class="metric-card">
+                <span class="metric-label">Pages vues aujourd’hui</span>
+                <strong class="metric-value" id="metric-page-views">—</strong>
+                <span class="metric-foot">Statistiques agrégées</span>
+              </article>
             </section>
 
             <section class="admin-panel" id="admin-profiles">
@@ -136,6 +142,6 @@
 
   <script src="{{ asset('assets/config.js') }}?v=20261208-admin2"></script>
   <script src="{{ asset('assets/searchable-selects.js') }}?v=20261208-searchable4"></script>
-  <script src="{{ asset('assets/admin-space.js') }}?v=20261208-admin-sidebar1"></script>
+  <script src="{{ asset('assets/admin-space.js') }}?v=20261208-audience1"></script>
 </body>
 </html>

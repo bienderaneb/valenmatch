@@ -1,7 +1,10 @@
 <section class="screen" id="s-dashboard">
       <div class="topbar">
         <div class="brand"><span class="heart">&#10084;</span><span><span data-config="appName">ValenMatch</span><small data-config="campusName">Ton campus</small></span></div>
-        <div class="avatar" id="dash-avatar" style="width:38px;height:38px;font-size:13px">SD</div>
+        <div class="dashboard-actions">
+          <button class="btn btn-line dashboard-logout" id="btn-logout" type="button">Se déconnecter</button>
+          <div class="avatar" id="dash-avatar" style="width:38px;height:38px;font-size:13px">SD</div>
+        </div>
       </div>
 
       <div class="pad">
@@ -31,17 +34,17 @@
           </div>
           <div class="spacer-16"></div>
           <button class="btn btn-primary btn-block" data-go="test">Commencer le test &#10084;</button>
-          <p class="tiny center" style="margin-top:12px">18 questions · environ 4 minutes · modifiable jusqu'au <span data-date="answers-close"></span>.</p>
+          <p class="tiny center" style="margin-top:12px">30 questions · environ 6 minutes · modifiable jusqu'au <span data-date="answers-close"></span>.</p>
         </div>
 
         <div class="spacer-16"></div>
         <div class="card-white">
           <p class="tiny" style="margin:0 0 8px"><strong style="color:var(--ink)">Comment ça se passe</strong></p>
-          <div class="point"><span class="mark">1.</span> Tu réponds aux 18 questions.</div>
+          <div class="point"><span class="mark">1.</span> Tu réponds aux 30 questions.</div>
           <div class="point"><span class="mark">2.</span> La date prévue pour le dévoilement est le <span data-date="reveal"></span>.</div>
           <div class="point"><span class="mark">3.</span> Les résultats de compatibilité et le choix des contacts ne sont pas encore disponibles.</div>
         </div>
 
-        <p class="tiny center" style="margin-top:18px;color:#b3a5a5">Ton profil et tes réponses sont enregistrés sur ValenMatch.</p>
+        <p class="tiny center" style="margin-top:18px">Ton profil et tes réponses sont enregistrés sur ValenMatch.</p>
       </div>
     </section>

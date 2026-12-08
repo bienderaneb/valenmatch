@@ -8,7 +8,7 @@
 ## 0. En une page
 
 **Où on en est.** Le cadrage fonctionnel, la conception du test et un site de démonstration
-existent. Le site calcule réellement les scores, gère les 18 questions,
+existent. Le site calcule réellement les scores, gère les 30 questions,
 les réponses libres, les lignes rouges et l'appariement. Il n'y a ni serveur, ni base
 de données, ni email, ni mentions légales.
 
@@ -42,7 +42,7 @@ elle-même. Tout le reste du plan est secondaire par rapport à ça.
 | Livrable | Fichier | État |
 |----------|---------|------|
 | Cadrage fonctionnel | [cadrage-fonctionnel.md](cadrage-fonctionnel.md) | v1.1, stable |
-| Conception du test | [conception-test.md](conception-test.md) | 18 questions, scoring spécifié |
+| Conception du test | [conception-test.md](conception-test.md) | 30 questions, scoring spécifié |
 | Application Laravel | [../resources/views/app.blade.php](../resources/views/app.blade.php) | Frontend Blade, API et admin sur une origine |
 | Tests du moteur | [../tests/scoring.test.mjs](../tests/scoring.test.mjs) | Scoring et fixtures isolés des données réelles |
 
@@ -51,7 +51,7 @@ elle-même. Tout le reste du plan est secondaire par rapport à ça.
 - L'envoi réel des emails (le 14 et le 17 février).
 - Les mentions légales, la politique de confidentialité, le registre de traitement.
 - Le plan de communication et les visuels de campagne.
-- Les 18 libellés validés par de vrais étudiants.
+- Les 30 libellés validés par de vrais étudiants.
 
 ---
 
@@ -81,7 +81,7 @@ Puis février, jour par jour (§9).
 ### Fait
 - Concept, invariants, parcours en 5 états.
 - Mécanisme de matching et règle de réciprocité.
-- Les 18 questions, l'intensité par bloc, les lignes rouges à trois niveaux.
+- Les 30 questions, l'intensité par dimension, les lignes rouges à trois niveaux.
 - La règle de la réponse libre (neutre ou bonus, jamais de pénalité).
 - Le profil en deux temps, le canal principal unique.
 - Un site responsive de démonstration avec un parcours interactif.
@@ -89,7 +89,7 @@ Puis février, jour par jour (§9).
 ### Reste à faire
 | Tâche | Durée | Échéance |
 |-------|-------|----------|
-| Tester les 18 libellés sur 10 étudiants | 2 h | 12 déc. |
+| Tester les 30 libellés sur 10 étudiants | 2 h | 12 déc. |
 | Corriger les formulations ambiguës | 2 h | 13 déc. |
 | Trancher : photo oui/non, tags oui/non | 30 min | 12 déc. |
 | Écrire le mail du 14 février | 2 h | 20 déc. |
@@ -133,7 +133,7 @@ X % auront au moins un match ». Si on ne sait pas, on ne lance pas.
 | Semaine | Contenu | Sortie vérifiable |
 |---------|---------|-------------------|
 | S3 | domaine, hébergement, page de pré-inscription, base, comptes | un email s'inscrit et reçoit un code |
-| S4 | profil, contacts, canal principal, les 18 questions, scoring | un test complet enregistre des réponses |
+| S4 | profil, contacts, canal principal, les 30 questions, scoring | un test complet enregistre des réponses |
 | S5 | attente, dévoilement, choix 72h, contact, écrans admin | le parcours complet fonctionne en local |
 | S6 | emails, modération, statistiques, sécurité, **M1** | le site est en ligne, prêt pour la bêta |
 

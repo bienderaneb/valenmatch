@@ -89,6 +89,13 @@ check("3 points communs max", S.commonPoints(a, b, 3).length === 3);
 const div = S.divergence(a, c);
 check("divergence détectée", div && div.qid === "q8", JSON.stringify(div));
 
+const discoveryA = mk(), discoveryB = mk();
+discoveryA.answers.q19 = { choice: "idees" };
+discoveryB.answers.q19 = { choice: "ecoute" };
+const discoveryScore = S.score(discoveryA, discoveryB);
+check("une nouvelle question alimente le score habitudes", discoveryScore.dims.habitudes < 100, discoveryScore.dims.habitudes);
+check("une nouvelle divergence est expliquée", S.divergence(discoveryA, discoveryB).qid === "q19");
+
 console.log("\n— pool & appariement —");
 const pool = VP.getPool();
 check("pool généré selon la configuration", pool.length === window.ValenConfig.demo.poolSize, pool.length);
@@ -99,9 +106,10 @@ check("aucun exclu proposé", ranked.every((x) => !x.result.excluded));
 check("scores plausibles", ranked.every((x) => x.result.total >= 0 && x.result.total <= 100));
 
 console.log("\n— cohérence des questions —");
-check("18 questions", VQ.total === 18, VQ.total);
+check("30 questions", VQ.total === 30, VQ.total);
 const ids = VQ.questions.map((q) => q.id);
-check("identifiants uniques", new Set(ids).size === 18);
+check("identifiants uniques", new Set(ids).size === 30);
+check("le tabac n'est pas posé au début", ids[0] !== "q1" && ids.indexOf("q1") > 20, ids.indexOf("q1"));
 check("Q9 ne compte pas", !VQ.byId.q9.dim);
 
 console.log("\n" + pass + " réussites, " + fail + " échec(s)\n");

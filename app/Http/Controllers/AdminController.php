@@ -6,6 +6,7 @@ use App\Models\PreRegistration;
 use App\Models\Profile;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class AdminController extends Controller
 {
@@ -67,6 +68,9 @@ class AdminController extends Controller
     public function summary()
     {
         $profiles = Profile::query();
+        $pageViewsToday = (int) (DB::table('daily_page_views')
+            ->where('view_date', now('Europe/Paris')->toDateString())
+            ->value('views') ?? 0);
 
         return response()->json([
             'profiles' => (clone $profiles)->count(),
@@ -77,6 +81,7 @@ class AdminController extends Controller
                 $query->where('completed', true);
             })->count(),
             'preregistrations' => PreRegistration::count(),
+            'page_views_today' => $pageViewsToday,
         ])->header('Cache-Control', 'no-store');
     }
 

@@ -111,6 +111,7 @@
       $("#metric-completed").textContent = results[0].completed_tests;
       $("#metric-pending").textContent = results[0].pending_tests;
       $("#metric-preregistrations").textContent = results[0].preregistrations;
+      $("#metric-page-views").textContent = results[0].page_views_today;
     } catch (e) {
       if (e.message.indexOf("Authentification administrateur") !== -1) setLoggedOut();
       showError(error, e.message);

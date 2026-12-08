@@ -13,7 +13,7 @@
   ];
 
   window.ValenLayoutReady = Promise.all(pages.map(function (name) {
-    return fetch("/screens/" + name + "?v=20261208-live2").then(function (response) {
+    return fetch("/screens/" + name + "?v=20261208-audience1").then(function (response) {
       if (!response.ok) throw new Error("Impossible de charger l’écran " + name + ".");
       return response.text();
     });
@@ -38,7 +38,7 @@
       footer.className = "site-footer";
       footer.innerHTML =
         '<div class="footer-brand"><span class="brand-mark">&#10084;</span><strong>ValenMatch</strong></div>' +
-        '<p>La rencontre, sans pression. Des affinités sincères, à ton rythme.</p>' +
+        '<p>La rencontre, sans pression. Nous comptons les pages vues par jour, sans cookie analytique ni identifiant personnel.</p>' +
         '<nav aria-label="Liens de pied de page">' +
           '<a href="#" data-go="home">Accueil</a>' +
         '</nav>';

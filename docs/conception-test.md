@@ -1,6 +1,6 @@
 # ValenMatch — Conception du test v2
 
-> 18 questions, 4 minutes. Précision sans longueur, et une réponse libre qui
+> 30 questions, environ 6 minutes. Précision sans lourdeur, et une réponse libre qui
 > compte sans rendre le score arbitraire.
 
 ---
@@ -12,7 +12,7 @@ Quatre causes rendent un questionnaire binaire « vague », toutes réparables s
 1. **Une réponse binaire ne dit pas l'intensité.** Deux personnes qui répondent « soirées animées » peuvent être l'une fêtarde invétérée, l'autre occasionnelle.
 2. **Une question abstraite ne prédit rien.** Elle ne dit pas ce que la personne fait un vendredi de partiel.
 3. **Une ligne rouge sans fait mesuré est décorative.** « Je ne pourrais pas être avec quelqu'un qui fume » ne sert à rien si on ne demande jamais qui fume.
-4. **Douze réponses identiques donnent 100 %.** Un score parfait est un signal d'algorithme, pas de compatibilité.
+4. **Des réponses identiques ne suffisent pas à tout raconter.** Un score parfait est un signal d'algorithme, pas de compatibilité.
 
 ---
 
@@ -21,18 +21,18 @@ Quatre causes rendent un questionnaire binaire « vague », toutes réparables s
 | Correctif | Effet |
 |-----------|-------|
 | Mesurer des **faits** plutôt que des goûts | deux profils deviennent comparables |
-| Ajouter l'**intensité** sur la dernière question de chaque bloc | la même réponse peut valoir 1 ou 3 points |
+| Ajouter l'**intensité** sur une question repère par dimension | la même réponse peut valoir 1 ou 3 points |
 | Confronter chaque **ligne rouge** à un fait mesuré | le dealbreaker devient une contrainte réelle |
 
-### L'intensité, bloc par bloc
+### L'intensité, une fois par dimension
 
-L'intensité n'est pas posée sur toutes les questions — ce serait un questionnaire administratif. Elle arrive **une fois par bloc, sur la dernière question**, comme une respiration avant de changer de sujet.
+L'intensité n'est pas posée sur toutes les questions — ce serait un questionnaire administratif. Elle reste sur trois questions repères, une par dimension, pour pondérer les sujets importants sans alourdir chaque réponse.
 
-| Bloc | Question portant l'intensité | Libellé |
-|------|------------------------------|---------|
-| A — Les faits | Q4, sur les messages | « À quel point ça compte pour toi ? » |
-| B — Les mises en situation | Q7, le pote qui plante | idem |
-| C — Les valeurs | Q12, le couple tout ensemble ou chacun son espace | idem |
+| Dimension | Question portant l'intensité | Libellé |
+|-----------|------------------------------|---------|
+| Habitudes | Q4, sur les messages | « À quel point ça compte pour toi ? » |
+| Soirées | Q7, le pote qui plante | idem |
+| Valeurs | Q12, le couple tout ensemble ou chacun son espace | idem |
 
 Trois niveaux : *beaucoup* (3), *un peu* (2), *pas vraiment* (1). Le poids multiplie la contribution de la question au score de sa dimension.
 
@@ -73,15 +73,34 @@ Trois propriétés qui rendent la règle défendable :
 
 **Techniquement** : minuscules, accents retirés, mots vides supprimés, jetons de 4 lettres minimum, petite table de synonymes. C'est approximatif, et c'est assumé : la convergence de mots-clés est un bonus, pas une mesure.
 
-**Où elle n'est pas proposée** : sur les faits (Q1–Q4) et les lignes rouges (Q13–Q15). Là, il faut une réponse fermée, sinon la comparaison devient impossible.
+**Où elle n'est pas proposée** : sur les faits du quotidien (Q1–Q4) et les lignes rouges (Q13–Q15). Là, il faut une réponse fermée, sinon la comparaison devient impossible.
 
 **Modération** : liste de mots interdits à la saisie, et signalement possible après la révélation. 60 caractères suffisent pour insulter quelqu'un.
 
 ---
 
-## 4. Les 18 questions
+## 4. Les 30 questions
 
-### Bloc A — Les faits (Q1–Q4) · aucun jugement, pas d'intensité
+Les identifiants historiques restent stables pour conserver les réponses déjà enregistrées, mais l'ordre affiché est réorganisé. Le test commence par les questions de découverte et de personnalité. Les habitudes plus personnelles — notamment le tabac — arrivent vers la fin.
+
+### Questions de découverte ajoutées (Q19–Q28)
+
+| ID | Question | Dimension |
+|----|----------|-----------|
+| Q19 | Dans une bande de potes, tu es plutôt… | Habitudes |
+| Q20 | Pour recharger tes batteries, tu choisis plutôt… | Habitudes |
+| Q21 | Une conversation qui te plaît, c'est une conversation où… | Valeurs |
+| Q22 | Ton samedi idéal, c'est plutôt… | Soirées |
+| Q23 | Tu te sens apprécié·e quand quelqu'un… | Valeurs |
+| Q24 | Pour un premier rendez-vous, tu choisirais… | Soirées |
+| Q25 | Quand tu rencontres quelqu'un, tu remarques d'abord… | Valeurs |
+| Q26 | Pour garder le contact, tu préfères… | Habitudes |
+| Q27 | Pour montrer que quelqu'un compte pour toi, tu… | Valeurs |
+| Q28 | Quand tu arrives à une soirée, tu es plutôt… | Soirées |
+
+Chaque question de découverte propose trois choix et une réponse libre facultative.
+
+### Bloc F — Les faits du quotidien (Q1–Q4)
 
 | # | Question | Réponses |
 |---|----------|----------|
@@ -98,7 +117,7 @@ Trois propriétés qui rendent la règle défendable :
 | Q6 | Tu as 15 € et une soirée libre. | Ciné, seule | Resto avec la bande |
 | Q7 | Un pote te plante une heure avant le plan. | Je rebondis | Je rentre |
 
-### Bloc C — Les valeurs (Q8, Q10–Q12) · binaire + intensité + libre
+### Bloc C — Les valeurs (Q8, Q10–Q12, Q27) · choix + libre
 
 | # | Question | A | B |
 |---|----------|---|---|
@@ -125,13 +144,15 @@ Placée au milieu, elle casse le rythme d'interrogatoire et rappelle que le test
 
 Réponses : *rédhibitoire / ça me gêne / pas grave*. Une exclusion exige que **les deux** aient dit « rédhibitoire » et que le fait mesuré chez l'autre soit incompatible.
 
-### Bloc E — Le piment (Q16–Q18)
+### Bloc E — Le piment (Q16–Q18, Q29–Q30)
 
 | # | Question | Type | Ce qu'on en fait |
 |---|----------|------|------------------|
 | Q16 | « Selon toi, la majorité du campus préfère… » (soirées calmes / animées) | pari | statistiques du campus, écran d'attente, révélation |
 | Q17 | « Mon 14 février idéal, en 5 mots » | libre, 60 car. | première phrase lue par le match |
 | Q18 | « La chose que ton match devra découvrir lui-même » | libre, 80 car., facultatif | brise-glace |
+| Q29 | « On te confie la playlist du trajet. Tu choisis… » | légère | ne compte pas |
+| Q30 | « Pour sauver une journée bof, il te faut… » | légère | ne compte pas |
 
 ---
 
@@ -148,11 +169,11 @@ Score de la dimension = `Σ (s_i × p_i) / Σ p_i`, ramené sur 100.
 
 | Dimension | Questions | Poids |
 |-----------|-----------|-------|
-| Vos soirées | Q2, Q3, Q5, Q6, Q7 | 40 % |
-| Vos valeurs | Q8, Q10, Q11, Q12 | 35 % |
-| Vos habitudes | Q1, Q4 | 25 % |
+| Vos soirées | Q2, Q3, Q5, Q6, Q7, Q22, Q24, Q28 | 40 % |
+| Vos valeurs | Q8, Q10, Q11, Q12, Q21, Q23, Q25, Q27 | 35 % |
+| Vos habitudes | Q1, Q4, Q19, Q20, Q26 | 25 % |
 
-Q9, Q16, Q17 et Q18 ne comptent pas. Q13–Q15 excluent ou ne font rien.
+Q9, Q16–Q18 et Q29–Q30 ne comptent pas. Q13–Q15 excluent ou ne font rien.
 
 **Affichage** : une jauge + trois libellés — *vos soirées*, *vos valeurs*, *vos habitudes*. Jamais un pourcentage à deux chiffres.
 

@@ -14,16 +14,16 @@
         <section class="hero" aria-labelledby="home-title">
           <p class="hero-kicker"><span class="kicker-heart">&#10084;</span> La rencontre commence par une question</p>
           <h1 class="h1" id="home-title">Et si le meilleur match était déjà <em>sur ton campus&nbsp;?</em></h1>
-          <p class="sub hero-sub">Quelques questions sincères. Quatre minutes pour révéler ce qui te ressemble.</p>
+          <p class="sub hero-sub">Crée ton profil, puis réponds à 30 questions sincères et légères — environ 6 minutes pour te découvrir, sans pression.</p>
           <div class="hero-actions">
-            <button class="btn btn-primary" data-go="signup">Découvrir mon expérience <span aria-hidden="true">&#8594;</span></button>
+            <button class="btn btn-primary" data-go="signup">Créer mon profil <span aria-hidden="true">&#8594;</span></button>
             <a class="hero-text-link" href="#how-it-works">Comment ça marche ?</a>
           </div>
           <p class="hero-note"><span aria-hidden="true">&#10003;</span> Pas de swipe. Pas de profil public. Juste des affinités.</p>
 
           <div class="home-stats" aria-label="Caractéristiques de l’expérience">
             <div class="home-stat"><strong id="home-question-count">18</strong><span>questions sincères</span></div>
-            <div class="home-stat"><strong>4 min</strong><span>pour se découvrir</span></div>
+            <div class="home-stat"><strong>6 min</strong><span>pour se découvrir</span></div>
           </div>
         </section>
 
@@ -34,11 +34,11 @@
           <span class="floating-heart heart-two" aria-hidden="true">&#10084;</span>
           <div class="love-card">
             <div class="love-card-top"><span class="love-stamp">&#10084;</span><span>Ton parcours</span></div>
-            <div class="love-date">18 <span>questions</span></div>
+            <div class="love-date">30 <span>questions</span></div>
             <div class="love-time">Pour apprendre à te connaître</div>
             <div class="love-divider"><span></span><i aria-hidden="true">&#10084;</i><span></span></div>
             <p class="countdown-label">À ton rythme</p>
-            <strong class="countdown-value">4 min</strong>
+            <strong class="countdown-value">6 min</strong>
             <p class="love-card-caption">Quelques minutes pour mieux te connaître.</p>
           </div>
           <div class="love-note note-top"><span>&#10084;</span> Des rencontres sans pression</div>
@@ -61,7 +61,7 @@
               <span class="step-number">02</span>
               <div class="ico" aria-hidden="true">&#10022;</div>
               <h3>Tu réponds aux questions</h3>
-              <p>18 questions légères pour révéler ce qui te ressemble.</p>
+              <p>30 questions pour parler de toi avant d'aborder tes habitudes.</p>
             </article>
             <article class="step">
               <span class="step-number">03</span>

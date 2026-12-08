@@ -16,7 +16,28 @@ class AdminAccessTest extends TestCase
     public function test_guest_cannot_read_admin_profiles(): void
     {
         $this->getJson('/api/admin/profiles')->assertUnauthorized();
+        $this->getJson('/api/admin/summary')->assertUnauthorized();
         $this->getJson('/api/admin/session')->assertOk()->assertJson(['authenticated' => false]);
+    }
+
+    public function test_admin_summary_includes_today_page_views_and_defaults_to_zero(): void
+    {
+        $this->travelTo(now()->setDate(2025, 6, 15)->setTime(12, 0));
+
+        $admin = User::factory()->create();
+        $admin->forceFill(['is_admin' => true])->save();
+        $this->actingAs($admin);
+
+        $this->getJson('/api/admin/summary')
+            ->assertOk()
+            ->assertJsonPath('page_views_today', 0);
+
+        $this->get('/')->assertOk();
+        $this->get('/')->assertOk();
+
+        $this->getJson('/api/admin/summary')
+            ->assertOk()
+            ->assertJsonPath('page_views_today', 2);
     }
 
     public function test_only_an_admin_can_start_an_admin_session(): void

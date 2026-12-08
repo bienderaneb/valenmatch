@@ -47,9 +47,13 @@
   }
 
   async function apiRequest(path, method, body) {
+    var headers = { "Content-Type": "application/json", "Accept": "application/json" };
+    var csrfToken = $('meta[name="csrf-token"]');
+    if (csrfToken) headers["X-CSRF-TOKEN"] = csrfToken.content;
+
     var response = await fetch(CONFIG.apiUrl + path, {
       method: method,
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      headers: headers,
       body: body ? JSON.stringify(body) : undefined
     });
     var data = await response.json().catch(function () { return {}; });
@@ -59,7 +63,9 @@
         var first = Object.keys(data.errors)[0];
         if (first) message = data.errors[first][0];
       }
-      throw new Error(message || "Le serveur ValenMatch n'a pas pu enregistrer les données.");
+      var error = new Error(message || "Le serveur ValenMatch n'a pas pu enregistrer les données.");
+      error.status = response.status;
+      throw error;
     }
     return data;
   }
@@ -174,7 +180,8 @@
   /* ---------------- inscription ---------------- */
 
   function initSignup() {
-    $("#btn-signup").addEventListener("click", async function () {
+    $("#signup-form").addEventListener("submit", async function (event) {
+      event.preventDefault();
       if (!S.user) S.user = newUser();
       var prenom = $("#in-prenom").value.trim();
       var initiale = $("#in-initiale").value.trim();
@@ -195,16 +202,18 @@
           prenom: prenom,
           initiale: initiale.toUpperCase(),
           email: email,
-          password: pass
+          password: pass,
+          website: $("#in-website").value
         });
       } catch (e) {
         button.disabled = false;
         return fail(err, e.message);
       }
       button.disabled = false;
+      S.user = newUser();
       S.user.prenom = prenom;
       S.user.initiale = initiale.toUpperCase();
-      S.user.email = email;
+      S.user.email = email.toLowerCase();
       save();
       renderDashboard();
       show("dashboard");
@@ -212,9 +221,8 @@
   }
 
   function initLogin() {
-    var button = $("#btn-login");
-    if (!button) return;
-    button.addEventListener("click", async function () {
+    $("#login-form").addEventListener("submit", async function (event) {
+      event.preventDefault();
       var email = $("#in-login-email").value.trim();
       var password = $("#in-login-pass").value;
       var err = $("#login-error");
@@ -228,6 +236,7 @@
       try {
         var data = await apiRequest("/login", "POST", { email: email, password: password });
         var profile = data.profile;
+        S.user = newUser();
         S.user.prenom = profile.prenom;
         S.user.initiale = profile.initiale;
         S.user.email = profile.email;
@@ -245,6 +254,16 @@
         button.disabled = false;
       }
     });
+  }
+
+  function handleExpiredSession(error) {
+    if (error.status !== 401) return false;
+    S.user = newUser();
+    S.testIndex = 0;
+    localStorage.removeItem(STORE);
+    show("login");
+    toast("Ta session a expiré. Reconnecte-toi.");
+    return true;
   }
 
   function fail(el, msg) {
@@ -392,7 +411,7 @@
       el.style.backgroundPosition = "center";
     } else {
       el.style.backgroundImage = "";
-      el.innerHTML = '<span style="font-size:22px;color:#c9a3a6;font-weight:400">+</span>';
+      el.innerHTML = '<span style="font-size:22px;color:var(--muted);font-weight:400">+</span>';
       el.style.fontSize = "18px";
     }
   }
@@ -503,7 +522,6 @@
       button.disabled = true;
       try {
         await apiRequest("/profile", "PUT", {
-          email: S.user.email,
           filiere: S.user.filiere,
           contacts: S.user.contacts,
           canal_principal: S.user.canalPrincipal,
@@ -511,6 +529,7 @@
         });
       } catch (e) {
         button.disabled = false;
+        if (handleExpiredSession(e)) return;
         return fail(err, e.message);
       }
       button.disabled = false;
@@ -694,7 +713,6 @@
 
   function finishTest() {
     apiRequest("/test", "PUT", {
-      email: S.user.email,
       answers: S.user.answers,
       intensity: S.user.intensity,
       dealbreakers: S.user.dealbreakers,
@@ -705,6 +723,7 @@
       show("waiting");
       toast("Test enregistré");
     }).catch(function (e) {
+      if (handleExpiredSession(e)) return;
       toast(e.message);
     });
   }
@@ -942,6 +961,23 @@
     initProfile();
     initTest();
     initWaiting();
+
+    $("#btn-logout").addEventListener("click", async function () {
+      var button = $("#btn-logout");
+      button.disabled = true;
+      try {
+        await apiRequest("/logout", "POST", {});
+        localStorage.removeItem(STORE);
+        S.user = newUser();
+        S.testIndex = 0;
+        show("home");
+        toast("Déconnexion réussie");
+      } catch (error) {
+        if (!handleExpiredSession(error)) toast(error.message);
+      } finally {
+        button.disabled = false;
+      }
+    });
 
     document.addEventListener("click", function (e) {
       var t = e.target.closest("[data-go]");

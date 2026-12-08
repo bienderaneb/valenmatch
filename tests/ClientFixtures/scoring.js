@@ -9,11 +9,14 @@ window.ValenScoring = (function () {
     habitudes: "vos habitudes"
   };
   var DIM_QUESTIONS = {
-    soirees: ["q2", "q3", "q5", "q6", "q7"],
-    valeurs: ["q8", "q10", "q11", "q12"],
-    habitudes: ["q1", "q4"]
+    soirees: ["q2", "q3", "q5", "q6", "q7", "q22", "q24", "q28"],
+    valeurs: ["q8", "q10", "q11", "q12", "q21", "q23", "q25", "q27"],
+    habitudes: ["q1", "q4", "q19", "q20", "q26"]
   };
-  var OPINION = ["q5", "q6", "q7", "q8", "q10", "q11", "q12"];
+  var OPINION = [
+    "q5", "q6", "q7", "q8", "q10", "q11", "q12",
+    "q19", "q20", "q21", "q22", "q23", "q24", "q25", "q26", "q27", "q28"
+  ];
 
   /* Ce qui, chez l'autre, rend une ligne rouge incompatible.
      Les réponses sont stockées sous la forme { choice, free }. */

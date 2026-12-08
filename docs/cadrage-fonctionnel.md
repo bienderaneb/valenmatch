@@ -8,7 +8,7 @@
 ## 1. La promesse
 
 > Pendant le mois de février, les étudiants d'un même campus répondent à un test
-> de 4 minutes et découvrent, le 14 à 18h00, les personnes avec qui ils sont
+> d'environ 6 minutes et découvrent, le 14 à 18h00, les personnes avec qui ils sont
 > réellement compatibles — et comment les joindre.
 
 Pas de swipe, pas de photo avant match, un seul rendez-vous annuel.
@@ -27,7 +27,7 @@ Pas de swipe, pas de photo avant match, un seul rendez-vous annuel.
 
 1. **Rien n'est visible avant l'heure.** Aucun profil public, aucune liste de participants.
 2. **Le match est mutuel ou il n'existe pas.** Le « non » reste silencieux.
-3. **Le test est court mais précis.** 18 questions, 4 minutes. La précision vient de la nature des questions, pas de leur nombre.
+3. **Le test est court mais précis.** 30 questions, environ 6 minutes. La précision vient de la nature des questions, pas de leur nombre.
 4. **Le score est une indication, pas une mesure.** Une jauge + 3 dimensions nommées, jamais « 87 % ».
 5. **Les données disparaissent.** Fermeture le 28 février, purge le 15 mars.
 
@@ -41,7 +41,7 @@ Pas de swipe, pas de photo avant match, un seul rendez-vous annuel.
 | 1 | Inscription | 1er février | email universitaire + mot de passe |
 | 2 | Accueil | aussitôt après | l'accueil s'ouvre sur une **alerte de profil incomplet** |
 | 3 | Profil | avant le test | coordonnées, canal principal, filière, photo facultative |
-| 4 | Test | 1er – 13 février | 18 questions, modifiable jusqu'au 13 à 23h59 |
+| 4 | Test | 1er – 13 février | 30 questions, modifiable jusqu'au 13 à 23h59 |
 | 5 | Attente | 13 – 14 février | compte à rebours + statistiques anonymes du campus |
 | 6 | Dévoilement | 14 février, 18h00 | top 3 anonymisé : prénom + initiale, jauge, 3 points communs, 1 divergence |
 | 7 | Choix | 14 – 17 février, 72h | oui silencieux à 1, 2 ou 3 personnes |
@@ -99,7 +99,7 @@ Cette règle réduit fortement l'exposition. Afficher d'un coup un numéro Whats
 
 ## 7. Le test
 
-18 questions en cinq blocs — les faits, les mises en situation, les valeurs, les lignes rouges, le piment — plus une question qui ne compte pas. Chaque question d'opinion accepte une réponse libre de 60 caractères, qui ne peut jamais pénaliser et qui compte double quand les deux personnes écrivent la même idée.
+30 questions en six blocs, avec une pause ludique au milieu. Le parcours commence par les goûts et la personnalité, puis aborde les plans, les valeurs et enfin les habitudes plus personnelles. La question sur le tabac arrive vers la fin, juste avant les préférences associées. Les questions d'opinion acceptent une réponse libre de 60 caractères : elle ne pénalise jamais et peut rapprocher deux réponses si elles partagent un mot-clé.
 
 Détail complet dans [conception-test.md](conception-test.md).
 
@@ -161,6 +161,6 @@ Recommandation : assumer, et passer à un **top 5** au-delà de 300 inscrits.
 
 1. ~~L'intensité~~ — **tranché** : une fois par bloc, sur la dernière question (Q4, Q7, Q12).
 2. ~~Le top~~ — **tranché** : 3 personnes.
-3. **Le libellé des 18 questions** : à valider par 10 étudiants avant de figer.
+3. **Le libellé des 30 questions** : à valider par 10 étudiants avant de figer.
 4. **Le ton du mail du 14 février** : jamais écrit, à faire.
 5. **Les mentions légales** : qui est responsable de traitement, quelle base légale, combien de temps.
